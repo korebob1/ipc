@@ -11,6 +11,10 @@ export const site = {
   tel: "031-499-2300",
 };
 
+// 현재 사이트가 실제로 서비스되는 주소 (공유 미리보기·사이트맵·canonical 기준).
+// 나중에 ipc2000.co.kr 도메인을 이 사이트로 연결하면 이 값만 바꾸면 된다.
+export const siteUrl = "https://ipc-lac-alpha.vercel.app";
+
 export type Office = { label: string; addr: string; tel: string; fax: string };
 
 export function getOffices(locale: Locale): Office[] {

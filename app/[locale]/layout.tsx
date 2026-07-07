@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { site } from "@/lib/site";
+import { site, siteUrl } from "@/lib/site";
 import { getContent } from "@/lib/content";
 import { locales, isLocale, type Locale } from "@/lib/i18n";
 
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const en = locale === "en";
   return {
-    metadataBase: new URL("https://ipc2000.co.kr"),
+    metadataBase: new URL(siteUrl),
     title: {
       default: en
         ? "IPC — Gravure & flexo inks, laminating adhesives, functional coatings"
@@ -43,7 +43,23 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       type: "website",
       locale: en ? "en_US" : "ko_KR",
       title: "IPC — Printing & Coating? We go everywhere!",
+      description: en
+        ? "Since 1982, IPC makes gravure & flexo inks, laminating adhesives, functional coatings, and PU ink binders."
+        : "1982년부터 그라비어·플렉소 잉크, 라미네이팅 접착제, 기능성 코팅제, 잉크 바인더를 만드는 인쇄 종합화학 기업 아이피씨.",
       siteName: site.nameFull,
+      images: [
+        {
+          url: "/og.jpg",
+          width: 1200,
+          height: 630,
+          alt: "IPC 본사·제1공장 전경 — Printing & Coating? We go everywhere!",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "IPC — Printing & Coating? We go everywhere!",
+      images: ["/og.jpg"],
     },
   };
 }

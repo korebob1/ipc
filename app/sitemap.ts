@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { categorySlugs } from "@/lib/products";
 import { locales } from "@/lib/i18n";
+import { siteUrl } from "@/lib/site";
 
-const base = "https://ipc2000.co.kr";
+const base = siteUrl;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
