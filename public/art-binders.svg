@@ -1,21 +1,67 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
-  <rect width="640" height="420" fill="#f5f5f7"/>
-  <g stroke="#7b7979" stroke-width="4" opacity="0.5">
-    <line x1="230" y1="170" x2="320" y2="120"/>
-    <line x1="320" y1="120" x2="410" y2="175"/>
-    <line x1="230" y1="170" x2="285" y2="270"/>
-    <line x1="410" y1="175" x2="355" y2="270"/>
-    <line x1="285" y1="270" x2="355" y2="270"/>
-    <line x1="320" y1="120" x2="320" y2="205"/>
-    <line x1="285" y1="270" x2="320" y2="205"/>
-    <line x1="355" y1="270" x2="320" y2="205"/>
+  <defs>
+    <radialGradient id="bi-bg" cx="50%" cy="34%" r="80%">
+      <stop offset="0%" stop-color="#fdfdfe"/>
+      <stop offset="60%" stop-color="#edeff3"/>
+      <stop offset="100%" stop-color="#dde1e8"/>
+    </radialGradient>
+    <radialGradient id="bi-sphere-a" cx="36%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#c3ccd6"/>
+      <stop offset="100%" stop-color="#7b8794"/>
+    </radialGradient>
+    <radialGradient id="bi-sphere-b" cx="36%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#b6d6e8"/>
+      <stop offset="100%" stop-color="#6ea3c0"/>
+    </radialGradient>
+    <filter id="bi-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="420" fill="url(#bi-bg)"/>
+
+  <!-- 발광 -->
+  <ellipse cx="320" cy="210" rx="190" ry="150" fill="#8ec2e1" opacity="0.22" filter="url(#bi-soft)"/>
+
+  <!-- 결합 링크 -->
+  <g stroke="#8a97a5" stroke-width="4" stroke-opacity="0.55">
+    <line x1="220" y1="150" x2="320" y2="104"/>
+    <line x1="320" y1="104" x2="424" y2="158"/>
+    <line x1="220" y1="150" x2="286" y2="286"/>
+    <line x1="424" y1="158" x2="360" y2="290"/>
+    <line x1="286" y1="286" x2="360" y2="290"/>
+    <line x1="320" y1="104" x2="320" y2="208"/>
+    <line x1="286" y1="286" x2="320" y2="208"/>
+    <line x1="360" y1="290" x2="320" y2="208"/>
+    <line x1="220" y1="150" x2="320" y2="208"/>
+    <line x1="424" y1="158" x2="320" y2="208"/>
   </g>
+
+  <!-- 노드 그림자 -->
+  <g fill="#5c6672" opacity="0.20" filter="url(#bi-soft)">
+    <ellipse cx="224" cy="164" rx="34" ry="10"/>
+    <ellipse cx="428" cy="172" rx="34" ry="10"/>
+    <ellipse cx="290" cy="300" rx="30" ry="9"/>
+    <ellipse cx="364" cy="304" rx="30" ry="9"/>
+  </g>
+
+  <!-- 유리 구슬 노드 -->
   <g>
-    <circle cx="230" cy="170" r="26" fill="#efd634"/>
-    <circle cx="320" cy="120" r="20" fill="#8ec2e1"/>
-    <circle cx="410" cy="175" r="26" fill="#e89811"/>
-    <circle cx="285" cy="270" r="22" fill="#8ec2e1"/>
-    <circle cx="355" cy="270" r="22" fill="#efd634"/>
-    <circle cx="320" cy="205" r="16" fill="#7b7979"/>
+    <circle cx="220" cy="150" r="32" fill="url(#bi-sphere-b)"/>
+    <circle cx="424" cy="158" r="32" fill="url(#bi-sphere-a)"/>
+    <circle cx="320" cy="104" r="24" fill="url(#bi-sphere-a)"/>
+    <circle cx="286" cy="286" r="27" fill="url(#bi-sphere-a)"/>
+    <circle cx="360" cy="290" r="27" fill="url(#bi-sphere-b)"/>
+    <circle cx="320" cy="208" r="20" fill="url(#bi-sphere-b)"/>
+  </g>
+  <!-- 스페큘러 하이라이트 -->
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="210" cy="139" r="7"/>
+    <circle cx="414" cy="147" r="7"/>
+    <circle cx="312" cy="96" r="5"/>
+    <circle cx="277" cy="276" r="6"/>
+    <circle cx="351" cy="280" r="6"/>
   </g>
 </svg>

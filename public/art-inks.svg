@@ -1,15 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
   <defs>
-    <linearGradient id="d" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#efd634"/>
-      <stop offset="100%" stop-color="#e89811"/>
+    <radialGradient id="ink-bg" cx="50%" cy="34%" r="78%">
+      <stop offset="0%" stop-color="#fffdf4"/>
+      <stop offset="60%" stop-color="#fbf1cf"/>
+      <stop offset="100%" stop-color="#f4e3ad"/>
+    </radialGradient>
+    <linearGradient id="ink-drop" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#f8e072"/>
+      <stop offset="42%" stop-color="#efc82f"/>
+      <stop offset="100%" stop-color="#d9860c"/>
     </linearGradient>
+    <linearGradient id="ink-depth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#a85f06" stop-opacity="0.45"/>
+    </linearGradient>
+    <radialGradient id="ink-spec" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="ink-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
   </defs>
-  <rect width="640" height="420" fill="#f5f5f7"/>
-  <ellipse cx="320" cy="330" rx="150" ry="24" fill="#7b7979" opacity="0.12"/>
-  <path d="M320 90 C378 175 400 220 400 262 a80 80 0 1 1 -160 0 C240 220 262 175 320 90 Z" fill="url(#d)"/>
-  <ellipse cx="292" cy="238" rx="26" ry="38" fill="#ffffff" opacity="0.35"/>
-  <circle cx="470" cy="150" r="12" fill="#8ec2e1"/>
-  <circle cx="185" cy="180" r="8" fill="#e89811"/>
-  <circle cx="200" cy="300" r="6" fill="#efd634"/>
+
+  <rect width="640" height="420" fill="url(#ink-bg)"/>
+
+  <!-- 잔물결 -->
+  <g fill="none" stroke="#e0a51d" stroke-opacity="0.28">
+    <ellipse cx="320" cy="322" rx="150" ry="40"/>
+    <ellipse cx="320" cy="322" rx="196" ry="54" stroke-opacity="0.16"/>
+  </g>
+
+  <!-- 그림자 -->
+  <ellipse cx="326" cy="332" rx="104" ry="20" fill="#a85f06" opacity="0.28" filter="url(#ink-soft)"/>
+
+  <!-- 발광 -->
+  <ellipse cx="320" cy="215" rx="130" ry="150" fill="#f4c534" opacity="0.35" filter="url(#ink-soft)"/>
+
+  <!-- 메인 잉크 방울 -->
+  <path d="M320 70 C372 175 416 236 416 300 A96 96 0 1 1 224 300 C224 236 268 175 320 70 Z" fill="url(#ink-drop)"/>
+  <path d="M320 70 C372 175 416 236 416 300 A96 96 0 1 1 224 300 C224 236 268 175 320 70 Z" fill="url(#ink-depth)"/>
+
+  <!-- 광택 하이라이트 -->
+  <ellipse cx="286" cy="250" rx="34" ry="58" fill="url(#ink-spec)" transform="rotate(-18 286 250)"/>
+  <circle cx="356" cy="214" r="9" fill="#ffffff" opacity="0.75"/>
+
+  <!-- 작은 방울 -->
+  <circle cx="452" cy="150" r="17" fill="url(#ink-drop)"/>
+  <circle cx="446" cy="144" r="5" fill="#ffffff" opacity="0.7"/>
+  <circle cx="196" cy="176" r="9" fill="#e89811" opacity="0.85"/>
 </svg>

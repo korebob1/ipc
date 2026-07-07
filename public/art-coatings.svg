@@ -1,22 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
   <defs>
-    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8ec2e1" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#8ec2e1" stop-opacity="0"/>
+    <radialGradient id="co-bg" cx="52%" cy="34%" r="80%">
+      <stop offset="0%" stop-color="#fbfdff"/>
+      <stop offset="60%" stop-color="#e6f1f9"/>
+      <stop offset="100%" stop-color="#cfe4f1"/>
+    </radialGradient>
+    <linearGradient id="co-panel" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#dcecf6"/>
+      <stop offset="100%" stop-color="#a9cde2"/>
     </linearGradient>
+    <linearGradient id="co-panel2" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#bcdcee" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="co-sheen" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="42%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="58%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="co-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
   </defs>
-  <rect width="640" height="420" fill="#f5f5f7"/>
-  <g transform="rotate(-8 320 210)">
-    <rect x="150" y="170" width="340" height="90" rx="12" fill="#7b7979"/>
-    <rect x="150" y="170" width="340" height="30" rx="12" fill="#8ec2e1"/>
-    <rect x="175" y="182" width="150" height="52" rx="8" fill="url(#sheen)"/>
+
+  <rect width="640" height="420" fill="url(#co-bg)"/>
+
+  <!-- 발광 -->
+  <ellipse cx="322" cy="228" rx="220" ry="120" fill="#8ec2e1" opacity="0.32" filter="url(#co-soft)"/>
+
+  <g transform="rotate(-10 320 220)">
+    <!-- 뒤쪽 코팅층(깊이감) -->
+    <rect x="176" y="150" width="330" height="86" rx="16" fill="url(#co-panel2)"/>
+    <!-- 그림자 -->
+    <rect x="150" y="256" width="360" height="94" rx="18" fill="#5f8aa5" opacity="0.22" filter="url(#co-soft)"/>
+    <!-- 메인 광택 패널 -->
+    <rect x="150" y="200" width="360" height="104" rx="18" fill="url(#co-panel)"/>
+    <!-- 상단 코팅 광택띠 -->
+    <rect x="150" y="200" width="360" height="20" rx="12" fill="#8ec2e1" opacity="0.85"/>
+    <!-- 대각 광택 스윕 -->
+    <rect x="150" y="200" width="360" height="104" rx="18" fill="url(#co-sheen)"/>
+    <!-- 하단 은은한 반사 -->
+    <rect x="168" y="286" width="324" height="10" rx="5" fill="#ffffff" opacity="0.45"/>
   </g>
-  <g transform="translate(360 96)">
-    <rect x="70" y="-8" width="14" height="96" rx="7" fill="#6e6e73"/>
-    <rect x="0" y="80" width="150" height="46" rx="23" fill="#efd634"/>
-    <rect x="0" y="112" width="150" height="10" rx="5" fill="#8ec2e1"/>
-  </g>
-  <circle cx="200" cy="150" r="7" fill="#8ec2e1"/>
-  <circle cx="250" cy="120" r="5" fill="#e89811"/>
+
+  <!-- 스페큘러 하이라이트 -->
+  <circle cx="236" cy="182" r="7" fill="#ffffff" opacity="0.9"/>
+  <circle cx="452" cy="238" r="5" fill="#8ec2e1"/>
+  <circle cx="286" cy="120" r="5" fill="#e89811" opacity="0.75"/>
 </svg>
