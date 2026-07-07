@@ -27,7 +27,7 @@ export default function Logo({
       />
       {withWordmark && (
         <Image
-          src="/wordmark-ko.png"
+          src="/wordmark-ko-v2.png"
           alt="주식회사 아이피씨"
           width={1781}
           height={304}
