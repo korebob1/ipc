@@ -3,10 +3,22 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 
+type FormText = {
+  name: string;
+  company: string;
+  contact: string;
+  message: string;
+  submit: string;
+  sending: string;
+  done: string;
+  error: string;
+  disabled: string;
+};
+
 const field =
   "w-full rounded-xl border border-border-line bg-white px-4 py-3 text-sm outline-none transition focus:border-accent";
 
-export default function ContactForm() {
+export default function ContactForm({ t }: { t: FormText }) {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">(
     "idle"
   );
@@ -14,7 +26,7 @@ export default function ContactForm() {
   if (!supabase) {
     return (
       <p className="rounded-2xl border border-border-line bg-surface p-6 text-sm text-muted">
-        문의 폼은 Supabase 연결 후 활성화됩니다. 우선 전화·팩스로 문의해 주세요.
+        {t.disabled}
       </p>
     );
   }
@@ -42,20 +54,14 @@ export default function ContactForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
-        <input name="name" required placeholder="이름 *" maxLength={40} className={field} />
-        <input name="company" placeholder="회사명" maxLength={80} className={field} />
+        <input name="name" required placeholder={t.name} maxLength={40} className={field} />
+        <input name="company" placeholder={t.company} maxLength={80} className={field} />
       </div>
-      <input
-        name="contact"
-        required
-        placeholder="연락처 (이메일 또는 전화) *"
-        maxLength={120}
-        className={field}
-      />
+      <input name="contact" required placeholder={t.contact} maxLength={120} className={field} />
       <textarea
         name="message"
         required
-        placeholder="문의 내용 *"
+        placeholder={t.message}
         maxLength={2000}
         rows={5}
         className={`${field} resize-none`}
@@ -66,18 +72,10 @@ export default function ContactForm() {
           disabled={status === "sending"}
           className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:bg-accent-strong disabled:opacity-50"
         >
-          {status === "sending" ? "전송 중…" : "문의 보내기"}
+          {status === "sending" ? t.sending : t.submit}
         </button>
-        {status === "done" && (
-          <span className="text-sm text-accent">
-            문의가 접수되었습니다. 감사합니다!
-          </span>
-        )}
-        {status === "error" && (
-          <span className="text-sm text-red-500">
-            전송에 실패했습니다. 잠시 후 다시 시도해 주세요.
-          </span>
-        )}
+        {status === "done" && <span className="text-sm text-accent">{t.done}</span>}
+        {status === "error" && <span className="text-sm text-red-500">{t.error}</span>}
       </div>
     </form>
   );

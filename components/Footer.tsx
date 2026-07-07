@@ -1,8 +1,13 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { site, menu } from "@/lib/site";
+import { site, getOffices } from "@/lib/site";
+import { getContent } from "@/lib/content";
+import { localePath, type Locale } from "@/lib/i18n";
 
-export default function Footer() {
+export default function Footer({ locale }: { locale: Locale }) {
+  const t = getContent(locale);
+  const offices = getOffices(locale);
+
   return (
     <footer className="border-t border-border-line bg-surface px-5 pb-12 pt-14 text-sm">
       <div className="mx-auto max-w-6xl">
@@ -17,11 +22,14 @@ export default function Footer() {
           </div>
 
           <nav>
-            <p className="mb-3 font-semibold">바로가기</p>
+            <p className="mb-3 font-semibold">{t.footer.quickLinks}</p>
             <ul className="space-y-2 text-muted">
-              {menu.map((m) => (
+              {t.nav.map((m) => (
                 <li key={m.href}>
-                  <Link href={m.href} className="transition hover:text-foreground">
+                  <Link
+                    href={localePath(locale, m.href)}
+                    className="transition hover:text-foreground"
+                  >
                     {m.label}
                   </Link>
                 </li>
@@ -30,9 +38,9 @@ export default function Footer() {
           </nav>
 
           <div>
-            <p className="mb-3 font-semibold">오시는 길</p>
+            <p className="mb-3 font-semibold">{t.footer.location}</p>
             <ul className="space-y-4 text-muted">
-              {site.offices.map((o) => (
+              {offices.map((o) => (
                 <li key={o.label}>
                   <p className="font-medium text-foreground/80">{o.label}</p>
                   <p className="mt-0.5 leading-relaxed">{o.addr}</p>
@@ -46,8 +54,8 @@ export default function Footer() {
         </div>
 
         <p className="pt-6 text-xs text-muted">
-          © {new Date().getFullYear()} {site.nameKo} ({site.nameEn}). All rights
-          reserved.
+          © {new Date().getFullYear()} {site.nameKo} ({site.nameEn}).{" "}
+          {t.footer.rights}
         </p>
       </div>
     </footer>

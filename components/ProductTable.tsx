@@ -1,25 +1,49 @@
-import type { CategoryConfig, Product } from "@/lib/products";
+import type { CategoryMeta, Product } from "@/lib/products";
+import { translateType } from "@/lib/products";
+import type { Locale } from "@/lib/i18n";
 
-// 한 제품군의 제품들을 소분류(group)별 표로 렌더링.
-// 컬럼 구성은 제품군 설정(category.columns)을 따르고, 값은 product.specs에서 읽는다.
+type Copy = {
+  columnLabels: Record<string, string>;
+  groupLabels: Record<string, string>;
+};
+
 export default function ProductTable({
-  category,
+  locale,
+  meta,
+  copy,
+  headerName,
+  headerFeatures,
+  preparing,
   products,
 }: {
-  category: CategoryConfig;
+  locale: Locale;
+  meta: CategoryMeta;
+  copy: Copy;
+  headerName: string;
+  headerFeatures: string;
+  preparing: string;
   products: Product[];
 }) {
   if (products.length === 0) {
     return (
       <p className="rounded-2xl border border-border-line bg-surface p-8 text-center text-sm text-muted">
-        제품 정보를 준비 중입니다.
+        {preparing}
       </p>
     );
   }
 
-  const groups = category.groups?.length
-    ? category.groups
+  const groups = meta.groupKeys.length
+    ? meta.groupKeys.map((k) => ({ key: k, label: copy.groupLabels[k] ?? "" }))
     : [{ key: "__all__", label: "" }];
+
+  const cell = (p: Product, key: string) => {
+    const raw = p.specs?.[key];
+    if (!raw) return "-";
+    return locale === "en" && key === "type" ? translateType(raw) : raw;
+  };
+
+  const feature = (p: Product) =>
+    (locale === "en" ? p.features_en ?? p.features : p.features) ?? "-";
 
   return (
     <div className="space-y-14">
@@ -38,34 +62,31 @@ export default function ProductTable({
               <table className="w-full min-w-[640px] border-collapse text-sm">
                 <thead>
                   <tr className="bg-surface text-left text-xs font-semibold text-muted">
-                    <th className="whitespace-nowrap px-4 py-3">제품명</th>
-                    {category.columns.map((col) => (
-                      <th key={col.key} className="whitespace-nowrap px-4 py-3">
-                        {col.label}
+                    <th className="whitespace-nowrap px-4 py-3">{headerName}</th>
+                    {meta.columnKeys.map((key) => (
+                      <th key={key} className="whitespace-nowrap px-4 py-3">
+                        {copy.columnLabels[key] ?? key}
                       </th>
                     ))}
-                    <th className="px-4 py-3">특성 및 용도</th>
+                    <th className="px-4 py-3">{headerFeatures}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map((p) => (
-                    <tr
-                      key={p.id}
-                      className="border-t border-border-line align-top"
-                    >
+                    <tr key={p.id} className="border-t border-border-line align-top">
                       <td className="whitespace-nowrap px-4 py-3 font-semibold">
                         {p.name}
                       </td>
-                      {category.columns.map((col) => (
+                      {meta.columnKeys.map((key) => (
                         <td
-                          key={col.key}
+                          key={key}
                           className="whitespace-nowrap px-4 py-3 text-foreground/80"
                         >
-                          {p.specs?.[col.key] ?? "-"}
+                          {cell(p, key)}
                         </td>
                       ))}
                       <td className="px-4 py-3 leading-relaxed text-muted">
-                        {p.features ?? "-"}
+                        {feature(p)}
                       </td>
                     </tr>
                   ))}

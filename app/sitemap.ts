@@ -1,15 +1,31 @@
 import type { MetadataRoute } from "next";
-import { categoryList } from "@/lib/products";
+import { categorySlugs } from "@/lib/products";
+import { locales } from "@/lib/i18n";
 
 const base = "https://ipc2000.co.kr";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/about", "/products", "/global", "/contact"];
-  const productRoutes = categoryList.map((c) => `/products/${c.slug}`);
-  return [...routes, ...productRoutes].map((path) => ({
-    url: `${base}${path}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: path === "" ? 1 : 0.8,
-  }));
+  const paths = [
+    "",
+    "/about",
+    "/products",
+    "/global",
+    "/contact",
+    ...categorySlugs.map((s) => `/products/${s}`),
+  ];
+
+  return locales.flatMap((locale) =>
+    paths.map((path) => ({
+      url: `${base}/${locale}${path}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: path === "" ? 1 : 0.8,
+      alternates: {
+        languages: {
+          ko: `${base}/ko${path}`,
+          en: `${base}/en${path}`,
+        },
+      },
+    }))
+  );
 }
