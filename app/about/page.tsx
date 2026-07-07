@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { certs } from "@/lib/site";
+import { certificates } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "회사소개",
@@ -177,19 +177,34 @@ export default function About() {
           </div>
         </section>
 
-        {/* 인증 */}
-        <section className="mt-24">
+        {/* 인증 & 수상 (이미지) */}
+        <section id="certs" className="mt-24 scroll-mt-20">
           <h2 className="tracking-tighter-2 text-2xl font-black sm:text-3xl">
             인증 &amp; 수상
           </h2>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {certs.map((c) => (
-              <span
-                key={c}
-                className="rounded-full bg-surface px-4 py-2 text-sm text-foreground/80"
+          <p className="mt-2 text-sm text-muted">
+            품질과 안전, 친환경을 입증하는 아이피씨의 인증서와 특허입니다.
+          </p>
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {certificates.map((c) => (
+              <figure
+                key={c.img}
+                className="overflow-hidden rounded-2xl border border-border-line bg-white"
               >
-                {c}
-              </span>
+                <div className="flex items-center justify-center bg-surface p-3">
+                  <Image
+                    src={c.img}
+                    alt={`${c.title} — ${c.org}`}
+                    width={500}
+                    height={700}
+                    className="h-48 w-auto object-contain"
+                  />
+                </div>
+                <figcaption className="px-4 py-3">
+                  <p className="text-sm font-bold">{c.title}</p>
+                  <p className="mt-0.5 text-xs text-muted">{c.org}</p>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </section>

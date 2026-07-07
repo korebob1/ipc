@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-10 border-b border-border-line pb-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Logo />
+            <Logo size={52} />
             <p className="mt-4 max-w-xs leading-relaxed text-muted">
               {site.nameFull}
               <br />

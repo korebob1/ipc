@@ -36,25 +36,87 @@ export const menu = [
       { label: "잉크 바인더 수지", href: "/products/binders" },
     ],
   },
-  { label: "글로벌 네트워크", href: "/#global" },
+  { label: "글로벌 네트워크", href: "/global" },
   { label: "문의", href: "/contact" },
 ];
 
-// 해외 에이전트 (카탈로그)
-export const agents = [
-  { country: "싱가포르", region: "South East Asia", company: "AVANTCHEM PTE. LTD." },
-  { country: "인도네시아", region: "Indonesia", company: "PT. INDO ASIA TIRTA MANUNGGAL" },
-  { country: "인도", region: "India", company: "INDIA DYE CHEM" },
-  { country: "이란", region: "Iran", company: "WINDAVAR CO." },
-  { country: "방글라데시", region: "Bangladesh", company: "RR INTERNATIONAL" },
+// 해외 에이전트 (카탈로그 Rev 5.0)
+export type Agent = {
+  country: string;
+  flag: string;
+  region: string;
+  company: string;
+  address: string;
+  tel: string;
+};
+
+export const agents: Agent[] = [
+  {
+    country: "싱가포르",
+    flag: "🇸🇬",
+    region: "South East Asia",
+    company: "AVANTCHEM PTE. LTD.",
+    address:
+      "29, International Business Park, Acer Building Tower A, #02-01, Singapore 609923",
+    tel: "+65 6561 8333",
+  },
+  {
+    country: "인도네시아",
+    flag: "🇮🇩",
+    region: "Indonesia",
+    company: "PT. INDO ASIA TIRTA MANUNGGAL",
+    address:
+      "Gedung Bumi Mandiri Lt. 9 No. 909, Jl. Jendral Basuki Rachmat 129-137, Surabaya, Indonesia",
+    tel: "+62-31-5483888",
+  },
+  {
+    country: "인도",
+    flag: "🇮🇳",
+    region: "India",
+    company: "INDIA DYE CHEM",
+    address: "D-9, R. P. Bagh, Delhi-110007, India",
+    tel: "+91-011-47572000",
+  },
+  {
+    country: "이란",
+    flag: "🇮🇷",
+    region: "Iran",
+    company: "WINDAVAR CO.",
+    address:
+      "Unit 6, No 34, 53rd St, Seyed Jamal Aldin Asad Abadi Avenue, Tehran, Iran",
+    tel: "+98 21 88068644",
+  },
+  {
+    country: "방글라데시",
+    flag: "🇧🇩",
+    region: "Bangladesh",
+    company: "RR INTERNATIONAL",
+    address:
+      "House 63, Flat A/6, Road 14/1, Block G, Niketon, Gulshan-1, Dhaka-1212, Bangladesh",
+    tel: "+880-1714-077177",
+  },
 ];
 
-// 인증 & 수상 (카탈로그)
-export const certs = [
+// 인증 & 수상 (카탈로그 Rev 5.0, 인증서 이미지 포함)
+export type Cert = { img: string; title: string; org: string };
+
+export const certificates: Cert[] = [
+  { img: "/certs/cert-iso.jpg", title: "ISO 9001", org: "품질경영시스템 인증" },
+  { img: "/certs/cert-fda.jpg", title: "FDA 인증", org: "식품포장용 접착제" },
+  { img: "/certs/cert-innobiz.jpg", title: "기술혁신형 중소기업", org: "INNO-BIZ" },
+  { img: "/certs/cert-lohas-alcohol.jpg", title: "대한민국 LOHAS 인증", org: "알코올 잉크 · 한국표준협회" },
+  { img: "/certs/cert-lohas-water.jpg", title: "대한민국 LOHAS 인증", org: "수성 잉크 · 한국표준협회" },
+  { img: "/certs/patent-1.jpg", title: "특허", org: "일액형 알코올 용해성 그라비어 잉크 조성물" },
+  { img: "/certs/patent-2.jpg", title: "특허", org: "친환경 플렉소 인쇄용 조성물 세트" },
+  { img: "/certs/patent-3.jpg", title: "특허", org: "친환경 2액형 무용제 접착제 조성물" },
+];
+
+// 홈/요약용 간단 인증 태그
+export const certTags = [
   "ISO 9001",
   "식품포장 접착제 FDA 승인",
   "기술혁신형 중소기업 (INNO-BIZ)",
-  "대한민국 LOHAS 인증 (알코올·수성 잉크)",
-  "청년 친화 강소기업 (고용노동부)",
+  "대한민국 LOHAS 인증",
+  "청년 친화 강소기업",
   "벤처기업 인증",
 ];

@@ -33,7 +33,7 @@
   --color-ci-gray: var(--ci-gray);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
-  --font-sans: var(--font-noto-sans-kr);
+  --font-sans: var(--font-pretendard);
 }
 
 html {
@@ -44,8 +44,8 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-noto-sans-kr), "Apple SD Gothic Neo",
-    -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-pretendard), "Pretendard", "Apple SD Gothic Neo",
+    -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   letter-spacing: -0.014em;
   -webkit-font-smoothing: antialiased;
 }

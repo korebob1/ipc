@@ -4,7 +4,7 @@ import { categoryList } from "@/lib/products";
 const base = "https://ipc2000.co.kr";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/about", "/products", "/contact"];
+  const routes = ["", "/about", "/products", "/global", "/contact"];
   const productRoutes = categoryList.map((c) => `/products/${c.slug}`);
   return [...routes, ...productRoutes].map((path) => ({
     url: `${base}${path}`,

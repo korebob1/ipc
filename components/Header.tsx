@@ -11,9 +11,9 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-white/70 backdrop-blur-xl">
-      <nav className="mx-auto flex h-12 max-w-6xl items-center justify-between px-5">
+      <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
         <Link href="/" aria-label="IPC 홈" onClick={() => setOpen(false)}>
-          <Logo />
+          <Logo size={38} />
         </Link>
 
         {/* 데스크톱 메뉴 */}

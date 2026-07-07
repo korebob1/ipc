@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { categoryList } from "@/lib/products";
-import { site, agents, certs } from "@/lib/site";
+import { site, agents, certTags } from "@/lib/site";
 
 const stats = [
   { value: "1982", label: "설립 이래 40여 년" },
@@ -178,10 +178,19 @@ export default function Home() {
                 key={a.country}
                 className="rounded-2xl bg-white/5 p-5 text-center ring-1 ring-white/10"
               >
-                <p className="text-lg font-bold">{a.country}</p>
+                <p className="text-2xl">{a.flag}</p>
+                <p className="mt-1 text-lg font-bold">{a.country}</p>
                 <p className="mt-1 text-xs text-white/50">{a.region}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link
+              href="/global"
+              className="text-sm font-medium text-white/80 hover:text-white"
+            >
+              해외 에이전트 연락처 보기 ›
+            </Link>
           </div>
 
           <div className="mx-auto mt-16 max-w-4xl">
@@ -189,7 +198,7 @@ export default function Home() {
               Certificates &amp; Awards
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              {certs.map((cert) => (
+              {certTags.map((cert) => (
                 <span
                   key={cert}
                   className="rounded-full bg-white/10 px-4 py-2 text-sm text-white/90"
@@ -197,6 +206,14 @@ export default function Home() {
                   {cert}
                 </span>
               ))}
+            </div>
+            <div className="mt-8 text-center">
+              <Link
+                href="/about#certs"
+                className="text-sm font-medium text-white/80 hover:text-white"
+              >
+                인증서 · 수상 이미지 보기 ›
+              </Link>
             </div>
           </div>
         </div>
