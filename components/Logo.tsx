@@ -29,8 +29,8 @@ export default function Logo({
         <Image
           src="/wordmark-ko.png"
           alt="주식회사 아이피씨"
-          width={1681}
-          height={292}
+          width={1781}
+          height={304}
           className={`${wordmarkClass} w-auto object-contain`}
           priority
         />
