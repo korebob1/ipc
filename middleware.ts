@@ -17,5 +17,5 @@ export function middleware(req: NextRequest) {
 
 export const config = {
   // _next, 정적 파일(.), api 제외한 모든 경로
-  matcher: ["/((?!_next|.*\\.).*)"],
+  matcher: ["/((?!_next|api|.*\\.).*)"],
 };
